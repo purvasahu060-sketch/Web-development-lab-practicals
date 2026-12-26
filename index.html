@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple JavaScript Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .calculator {
+            max-width: 420px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 14px;
+            margin: 4px;
+            border: 0;
+            border-radius: 6px;
+            background: #1769aa;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover { background: #0d4775; }
+        #result { font-weight: bold; color: #174a7e; }
+    </style>
+</head>
+<body>
+    <main class="calculator">
+        <h1>Simple Calculator</h1>
+
+        <label for="number1">Enter first number:</label>
+        <input type="number" id="number1" step="any" placeholder="First number">
+
+        <label for="number2">Enter second number:</label>
+        <input type="number" id="number2" step="any" placeholder="Second number">
+
+        <div>
+            <button id="add">Addition (+)</button>
+            <button id="subtract">Subtraction (-)</button>
+            <button id="multiply">Multiplication (×)</button>
+            <button id="divide">Division (÷)</button>
+        </div>
+
+        <p id="result" aria-live="polite">Result will appear here.</p>
+    </main>
+
+    <script>
+        const firstInput = document.getElementById("number1");
+        const secondInput = document.getElementById("number2");
+        const resultText = document.getElementById("result");
+
+        function getNumbers() {
+            if (firstInput.value === "" || secondInput.value === "") {
+                resultText.textContent = "Please enter both numbers.";
+                return null;
+            }
+            return [Number(firstInput.value), Number(secondInput.value)];
+        }
+
+        function addition() {
+            const numbers = getNumbers();
+            if (numbers) resultText.textContent = "Result: " + (numbers[0] + numbers[1]);
+        }
+
+        function subtraction() {
+            const numbers = getNumbers();
+            if (numbers) resultText.textContent = "Result: " + (numbers[0] - numbers[1]);
+        }
+
+        function multiplication() {
+            const numbers = getNumbers();
+            if (numbers) resultText.textContent = "Result: " + (numbers[0] * numbers[1]);
+        }
+
+        function division() {
+            const numbers = getNumbers();
+            if (!numbers) return;
+
+            if (numbers[1] === 0) {
+                resultText.textContent = "Cannot divide by zero.";
+            } else {
+                resultText.textContent = "Result: " + (numbers[0] / numbers[1]);
+            }
+        }
+
+        document.getElementById("add").addEventListener("click", addition);
+        document.getElementById("subtract").addEventListener("click", subtraction);
+        document.getElementById("multiply").addEventListener("click", multiplication);
+        document.getElementById("divide").addEventListener("click", division);
+    </script>
+</body>
+</html>
